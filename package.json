@@ -1,0 +1,26 @@
+{
+  "name": "ai-engineering-lab",
+  "version": "1.0.0",
+  "description": "A hands-on learning project focused on AI agent development, LLM observability, AI evaluation, cloud deployment, and continuous evaluation.",
+  "homepage": "https://github.com/jitornero/ai-engineering-lab#readme",
+  "bugs": {
+    "url": "https://github.com/jitornero/ai-engineering-lab/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://jitornero@github.com/jitornero/ai-engineering-lab.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
