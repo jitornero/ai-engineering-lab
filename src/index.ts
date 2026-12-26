@@ -13,7 +13,7 @@ const rl = readline.createInterface({ input, output });
 
 
 async function runConversation() {
-
+    let previousId: string | undefined = undefined;
     while (true) {
 
         const prompt = await rl.question("Enter your prompt (or type 'exit' to quit): ")    
@@ -25,12 +25,17 @@ async function runConversation() {
 
         else {
 
-                const interaction = await ai.interactions.create({
+            const interaction: { id: string; output_text?: string | undefined } = await ai.interactions.create({
                 model: "gemini-3.1-flash-lite",
                 input: prompt,
+                stream: false,
+                previous_interaction_id: previousId,
             });
-
+            
             console.log(interaction.output_text);
+            console.log(interaction.id)
+            previousId = interaction.id;
+
         }
     }
 
