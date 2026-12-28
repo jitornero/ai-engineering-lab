@@ -2,6 +2,8 @@ import { GoogleGenAI } from "@google/genai";
 import * as readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
 import { constants } from "node:module";
+import { askGemini } from "./services/gemini.js";
+
 
 const message: string = "AI Engineering Lab is running";
 console.log(message);
