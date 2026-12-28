@@ -1,4 +1,3 @@
-import { GoogleGenAI } from "@google/genai";
 import * as readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
 import { constants } from "node:module";
@@ -10,7 +9,6 @@ console.log(message);
 
 
 
-const ai = new GoogleGenAI({});
 const rl = readline.createInterface({ input, output });
 
 
@@ -27,17 +25,11 @@ async function runConversation() {
 
         else {
 
-            const interaction: { id: string; output_text?: string | undefined } = await ai.interactions.create({
-                model: "gemini-3.1-flash-lite",
-                input: prompt,
-                stream: false,
-                previous_interaction_id: previousId,
-            });
-            
+            const interaction = await askGemini(prompt, previousId);
             console.log(interaction.output_text);
             console.log(interaction.id)
             previousId = interaction.id;
-
+            
         }
     }
 
